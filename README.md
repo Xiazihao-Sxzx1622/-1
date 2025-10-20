@@ -1,5 +1,21 @@
 # Astro Pager - 星际寻呼机
 
+## 项目团队
+### 项目成员
+- [赵天朗](personal_workspace/zhaotianlang/zhaotianlang.md)
+- [邓子翔](personal_workspace/dengzixiang/dengzixiang.md)
+- [张绍卿](personal_workspace/zhangshaoqing/zhangshaoqing.md)
+- [蒋皓轩](personal_workspace/jianghaoxuan/jianghaoxuan.md)
+- [林弘毅](personal_workspace/linhongyi/linhongyi.md)
+- [夏梓皓](personal_workspace/xiazihao/xiazihao.md)
+
+### 项目导师
+- [郝德宏](personal_workspace/dehonghao/dehonghao.md)
+
+### 项目领航员
+- [姜徐宁](personal_workspace/jiangxuning/jiangxuning.md)
+- [林潞](personal_workspace/linlu/linlu.md)
+
 ## 项目简介
 
 Astro Pager 是超脑 AI 线上黑客松 1.5 的智能硬件挑战项目,隶属于 **Alien Agent** 世界观生态的重要硬件扩展。本项目旨在打造一个与 Alien Agent 网页版联通的随身硬件设备,让地球联络员能够随时随地与噗噗星球的远征军保持星际通讯。
@@ -112,12 +128,6 @@ Astro Pager 是超脑 AI 线上黑客松 1.5 的智能硬件挑战项目,隶属�
 - **正式启动**: 10月18日
 - **项目周期**: 2-3个月
 - **固定活动**: 每周六下午 2 小时
-
-## 导师团队
-
-- **德宏** - 智能硬件专家,优先支持 Alien Agent 硬件项目
-- **乐乐老师** - Alien Agent 项目创始人,教育游戏设计专家
-- **七牛云导师** - AI 应用和全栈技术支持
 
 ## 参考灵感
 
