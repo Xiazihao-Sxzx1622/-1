@@ -182,12 +182,10 @@ AstroPager/
 
 ## 联系方式
 
-- 项目负责人: 乐乐老师 (Alien Agent 项目创始人)
-- 技术导师: 德宏 (智能硬件专家)
+- [郝德宏](personal_workspace/dehonghao/dehonghao.md)
 
 ## 许可证
 
-[待添加]
 
 ---
 
