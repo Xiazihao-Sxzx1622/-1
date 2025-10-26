@@ -287,5 +287,5 @@ ws://api.astropager.com/ws/device/{device_id}
 
 ## 联系方式
 
-- 软件负责人：[待分配]
+- 软件负责人：[张绍卿，邓子翔]
 - 技术支持：[郝德宏](personal_workspace/dehonghao/dehonghao.md)
