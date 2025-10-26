@@ -246,5 +246,5 @@ id_design/
 
 ## 联系方式
 
-- 工业设计负责人：[待分配]
+- 工业设计负责人：[赵天朗]
 - 技术支持：[郝德宏](personal_workspace/dehonghao/dehonghao.md)
