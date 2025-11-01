@@ -1,13 +1,45 @@
 # Astro Pager - 星际寻呼机
 
-## 项目团队
-### 项目成员
-- [赵天朗](personal_workspace/zhaotianlang/zhaotianlang.md)
-- [邓子翔](personal_workspace/dengzixiang/dengzixiang.md)
-- [张绍卿](personal_workspace/zhangshaoqing/zhangshaoqing.md)
-- [蒋皓轩](personal_workspace/jianghaoxuan/jianghaoxuan.md)
-- [林弘毅](personal_workspace/linhongyi/linhongyi.md)
-- [夏梓皓](personal_workspace/xiazihao/xiazihao.md)
+## 项目状态
+
+- **启动时间**: 2024年10月18日
+- **项目周期**: 2-3个月（目标完成时间：2024年12月中下旬）
+- **当前进度**: 第2周，规划与组织阶段
+- **目标挑战**: 保银冲金（¥3,000 / ¥5,000）
+
+**近期完成**:
+- ✅ 团队分组完成（第1-2周）
+- ✅ 初步技术调研和规划文档
+- ✅ 项目路线图制定
+
+**下一步计划**:
+- 🔄 明确各组 MVP 范围和交付标准
+- 🔄 软件组确定技术栈（Python 或 Next.js）
+- 🔄 采购 Waveshare ESP32-S3-Touch-LCD-3.5 开发板（至少 2 块）
+- 🔄 建立项目工程脚手架
+
+**📋 详细时间规划**: 查看 [ROADMAP.md](ROADMAP.md)
+
+## 团队组织
+
+### 项目总负责人
+**张绍卿** - 兼任软件组组长，统筹项目整体进度
+
+### 软件组
+- **负责人**: [张绍卿](personal_workspace/shaoqingzhang/shaoqingzhang.md)
+- **成员**: [邓子翔](personal_workspace/dengzixiang/dengzixiang.md)
+- **职责**: 后端服务、RESTful API 设计与实现、用户数据管理、消息推送系统、Admin Portal（后台管理界面）
+- **技术栈**: 自主选择（Python FastAPI/Flask 或 Next.js 全栈均可）
+
+### 硬件组
+- **负责人**: [蒋皓轩](personal_workspace/jianghaoxuan/jianghaoxuan.md)
+- **成员**: [夏梓皓](personal_workspace/xiazihao/xiazihao.md)
+- **职责**: 硬件电路设计、ESP32 嵌入式固件开发、传感器集成、设备端用户交互、功耗优化
+
+### 外观设计组（ID 设计）
+- **负责人**: [赵天朗](personal_workspace/zhaotianlang/zhaotianlang.md)
+- **成员**: [林弘毅](personal_workspace/linhongyi/linhongyi.md)
+- **职责**: 产品外观设计、3D建模打印、模型外壳制作、产品整体结构设计和验证
 
 ### 项目导师
 - [郝德宏](personal_workspace/dehonghao/dehonghao.md)
@@ -30,12 +62,40 @@ Astro Pager 是超脑 AI 线上黑客松 1.5 的智能硬件挑战项目,隶属�
 
 **远征军角色:**
 - **Pu** - 好奇的新人
-- **Paru** - 博学的长老  
+- **Paru** - 博学的长老
 - **Peezy** - 专业的专家
 
 **通讯限制:**
 - 能量有限,延迟较大,只能异步通讯
 - 语言设定:外星人选择英语作为通讯语言
+
+## 系统架构
+
+本项目采用简化的三层架构，避免与公司现有 Alien Agent 系统的高耦合：
+
+```
+┌─────────────────────┐
+│  AstroPager 硬件设备 │  ← 用户唯一交互入口
+│   (ESP32 + 屏幕)     │    物理按键、屏幕显示、语音输入
+└──────────┬──────────┘
+           │ HTTP/WebSocket
+           │ (RESTful API)
+┌──────────▼──────────┐
+│    后端服务          │  ← 软件组负责
+│  - 用户数据管理      │    (Python 或 Next.js)
+│  - 消息推送系统      │    API 接口 + 管理界面
+│  - Admin Portal     │
+└──────────┬──────────┘
+           │ (未来可对接)
+           ▼
+   Alien Agent 公司系统
+```
+
+**架构说明:**
+- **硬件设备**: 用户通过硬件设备上的屏幕、按键、语音进行所有交互
+- **后端服务**: 简易后端服务，提供 API、存储用户信息、推送消息（技术栈不限）
+- **Admin Portal**: 后台管理界面，用于测试和数据管理（非用户界面）
+- **无用户前端**: 项目不包含用户使用的 Web/移动端界面
 
 ## 核心功能
 
@@ -122,105 +182,80 @@ Astro Pager 是超脑 AI 线上黑客松 1.5 的智能硬件挑战项目,隶属�
 - 与 Alien Agent 世界观高度契合,体验感强
 - 整体产品完成度高,具备商业化潜力
 
-## 项目时间线
+## 项目管理
 
-- **预热活动**: 10月3日或7日 下午2-4点
-- **正式启动**: 10月18日
-- **项目周期**: 2-3个月
-- **固定活动**: 每周六下午 2 小时
+### 工作节奏
+- **团队例会**: 每周日下午 15:30-17:30（2小时）
+- **例会内容**: 进展汇报、问题讨论、下周计划、助教复盘
+- **导师答疑**: 根据需要预约
 
-## 软件组计划（2人 / 2个月）
+### 关键时间节点
+- **2024年10月18日**: 项目正式启动
+- **第 1-2 周** (10月18日-11月1日): 规划与分组阶段
+- **第 3-4 周** (11月2日-11月15日): 核心原型开发（目标：硬件可工作原型 + 后端基础 API）
+- **第 5-6 周** (11月16日-11月29日): 功能完善与集成测试
+- **第 7-8 周** (11月30日-12月13日): 优化与演示准备
+- **2024年12月中旬**: 项目提交与展示
 
-### 团队配置
-- 前端（1人）：Web/桌面端 UI、状态管理、数据展示、E2E 冒烟
-- 后端（1人）：API 设计与实现、数据模型、消息/推送、持久化与部署
+### 质量标准
+- **功能**: MVP 用例 100% 通过；Critical 缺陷为 0
+- **测试**: 核心模块单元覆盖 ≥60%，关键路径 E2E 必过
+- **工程**: 统一提交规范（Conventional Commits）、分支策略（trunk-based）
+- **文档**: 开发指南、接口文档完整
 
-### 里程碑（8 周）
-- 第 1-2 周（规划与底座）
-  - 明确 MVP 范围与成功标准，产出 PRD 草案和用例列表
-  - 统一技术栈与仓库结构，初始化工程脚手架与基础 CI（lint/test/build）
-  - 定义接口契约（OpenAPI/Protobuf）与数据模型，完成接口 Mock
-- 第 3-4 周（核心闭环）
-  - 后端：完成核心 API（账号联通、消息列表、通知状态上报）与鉴权
-  - 前端：完成核心页面与数据流（登录/设备绑定/消息收取与展示）
-  - 双端联调打通“获取消息→展示→状态回传”的端到端闭环
-- 第 5-6 周（完善与优化）
-  - 覆盖剩余 MVP 用例与边界条件，补齐错误处理与观测性
-  - 基础性能优化与关键路径压测，完善本地一键启动/示例数据
-- 第 7-8 周（稳定与发布）
-  - 完成 E2E 冒烟与回归测试，修复阻断问题
-  - 演练发布流程（版本号、变更日志、镜像/包产出），准备演示材料
+## 设计参考
 
-### 交付与质量要求
-- 功能：MVP 用例 100% 通过；Critical 缺陷为 0
-- 测试：核心模块单元覆盖≥60%，关键路径 E2E 必过
-- 工程：统一提交规范（Conventional Commits）、分支策略（GitHub Flow/trunk-based）
-- CI/CD：PR 自动检查（lint/test/build），主分支可随时发布
-- 文档：开发指南、接口文档、部署指引完整，新人可一日内跑通 Demo
-
-### 参考与详情
-- 详细两个月计划见：`software/software_planning.md`
-- 软件目录说明见：`software/README.md`
-
-## 参考灵感
-
-- 数码宝贝进化器 (便携交互)
-- Pokemon GO Plus (随身设备)
-- Lifeline 游戏 (异步通讯)
-
-## 开发指南
-
-### 环境准备
-```bash
-# 克隆项目
-git clone [repository-url]
-cd AstroPager
-
-# 安装依赖
-# TODO: 添加具体的依赖安装命令
-```
-
-### 硬件连接
-```
-# TODO: 添加硬件连接说明
-```
-
-### 运行项目
-```bash
-# TODO: 添加运行命令
-```
+本项目的灵感来源：
+- **数码宝贝进化器** - 便携交互设计
+- **Pokemon GO Plus** - 随身设备通知系统
+- **Lifeline 游戏** - 异步通讯的叙事体验
 
 ## 项目结构
 
 ```
 AstroPager/
-├── README.md                 # 项目说明文档
+├── README.md                 # 项目管理文档（本文档）
+├── CLAUDE.md                 # Claude Code 开发指引
 ├── TASK.md                   # 挑战声明详细文档
-├── reference/                # 参考文档
-│   └── superbrain-1.5-design.md
-├── personal_workspace/       # 个人工作空间
-│   └── dehonghao/
-└── [待添加的项目目录结构]
+├── hardware/                 # 硬件组工作目录
+│   ├── hardware_planning.md # 8周硬件开发计划
+│   ├── README.md            # 硬件技术文档
+│   ├── firmware/            # ESP32 嵌入式固件代码（待开发）
+│   └── circuit/             # 电路设计文件（待开发）
+├── software/                 # 软件组工作目录
+│   ├── software_planning.md # 软件组路线图
+│   └── [技术栈待定]         # 后端服务 + Admin Portal（待开发）
+│       # 选项1: Python (FastAPI/Flask)
+│       # 选项2: Next.js 全栈 (API Routes + React)
+├── id_design/               # 外观设计组工作目录
+│   └── models/              # 3D 模型和外观设计文件
+├── personal_workspace/      # 个人工作空间
+└── reference/               # 参考文档
 ```
 
-## 贡献指南
+**目录说明:**
+- `hardware/`: 硬件组负责，包括电路设计和 ESP32 嵌入式固件开发
+- `software/`: 软件组负责，后端服务和管理界面（技术栈自主选择）
+- `id_design/`: 外观设计组负责，包括 3D 建模和外壳设计
 
-本项目是超脑 AI 线上黑客松 1.5 的挑战项目,欢迎团队成员积极贡献代码和创意。
+## 硬件推荐
 
-### 工作流程
-1. 每周六下午参加固定活动
-2. 项目进展同步和团队讨论
-3. 助教引导复盘
-4. 导师答疑(如有预约)
+### Waveshare ESP32-S3-Touch-LCD-3.5 开发板
+- **用途**：原型开发、测试验证、快速迭代
+- **核心优势**：高度集成（3.5" 触摸屏 + 音频编解码 + 电源管理 + 摄像头接口）
+- **价格**：约 ¥200-300
+- **详细说明**：查看 [hardware/README.md](hardware/README.md) 中的推荐开发板章节
 
-## 联系方式
+## 技术文档
 
-- [郝德宏](personal_workspace/dehonghao/dehonghao.md)
-
-## 许可证
-
+各组详细技术方案和开发指南请查阅：
+- **项目路线图**: [ROADMAP.md](ROADMAP.md) - 6周详细时间规划和里程碑
+- **硬件组**: [hardware/README.md](hardware/README.md) 和 [hardware/hardware_planning.md](hardware/hardware_planning.md)
+- **软件组**: [software/README.md](software/README.md) 和 [software/software_planning.md](software/software_planning.md)
+- **挑战详情**: [TASK.md](TASK.md)
+- **开发指引**: [CLAUDE.md](CLAUDE.md)
 
 ---
 
-**一句话总结**: 打造 Alien Agent 项目的随身硬件伙伴,让星际联络员随时随地体验沉浸式的外星通讯和学习乐趣!
+**项目愿景**: 打造 Alien Agent 项目的随身硬件伙伴，让星际联络员随时随地体验沉浸式的外星通讯和学习乐趣！
 
